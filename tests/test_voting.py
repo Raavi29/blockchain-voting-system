@@ -1,4 +1,4 @@
-"""Tests for the blockchain voting system. Run with:  pytest blockchain/tests"""
+"""Tests for the blockchain voting system. Run with:  pytest tests"""
 
 import os
 import sys

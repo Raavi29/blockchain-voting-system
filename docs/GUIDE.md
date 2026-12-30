@@ -1,5 +1,8 @@
 # Blockchain — study guide
 
+The longer study notes for this project. Commands run from the top folder of the repo.
+
+
 ## Assignment 1 — Voting Management System on a simple blockchain
 
 **File:** `voting_blockchain.py` · **Tests:** `tests/test_voting.py` (8 tests, all pass)
@@ -10,14 +13,14 @@ blockchain you can print and validate.
 
 ### Run it
 ```
-python blockchain/voting_blockchain.py
+python voting_blockchain.py
 ```
 You'll get a menu: add candidate, add voter, cast vote, print the chain,
 validate the chain, show results, exit.
 
 ### Run the tests
 ```
-pytest blockchain/tests
+pytest tests
 ```
 
 ### The one idea to really understand
@@ -33,15 +36,14 @@ The code keeps the blockchain classes free of `input()`/`print()` so the logic
 can be tested directly; only the menu loop at the bottom talks to the user. That
 separation (logic vs. interface) is a habit worth copying in your own projects.
 
-### Input validation the brief asks for
+### Input validation
 - No duplicate candidate IDs, no duplicate voter IDs (raises `VotingError`).
 - No double voting — a voter's `has_voted` flag is checked and set.
 - Votes for unknown candidates or unknown voters are rejected.
 
 ## Assignment 2 — Cryptography and Blockchain Fundamentals (concepts)
 
-This one is written/conceptual rather than a program. The key terms to be able
-to explain in your own words:
+The ideas behind the app, and the words for them:
 
 - **Hash function (SHA-256):** turns any input into a fixed-size fingerprint.
   Same input → same hash; change one character → completely different hash; you
@@ -56,6 +58,3 @@ to explain in your own words:
 - **Consensus / immutability:** in a real network many nodes must agree before a
   block is added, which is why rewriting history is impractical. Our single-file
   version skips the network but keeps the tamper-evidence property.
-
-A good submission for assignment 2 is a short write-up of the above, using the
-voting app as your concrete example.
